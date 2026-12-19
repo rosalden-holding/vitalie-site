@@ -3,31 +3,324 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Vitalie | Nursing school, one lesson at a time</title>
-  <meta name="description" content="Vitalie is an iPhone study app for nursing students. Practice with short lessons and a virtual morning care lab, even offline.">
-  <meta name="theme-color" content="#faf9f5">
-  <link rel="icon" type="image/svg+xml" href="/assets/vitalie.svg">
-  <link rel="preload" href="/assets/Rubik-ExtraBold.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css">
+  <meta name="theme-color" content="#fbf8ee">
+  <title>Vitalie | Learn nursing, one lesson at a time</title>
+  <meta name="description" content="Study nursing fundamentals with short lessons, practice questions, flashcards and a morning care lab, all on your iPhone.">
+  <link rel="canonical" href="https://vitalie.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Vitalie">
+  <meta property="og:title" content="Vitalie | Learn nursing, one lesson at a time">
+  <meta property="og:description" content="Study nursing fundamentals with short lessons, practice questions, flashcards and a morning care lab, all on your iPhone.">
+  <meta property="og:url" content="https://vitalie.app/">
+  <meta property="og:image" content="https://vitalie.app/assets/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Vitalie and Cora beside the Fundamentals lesson path">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/nunito-latin-var.woff2" crossorigin>
+  <link rel="preload" as="image" href="/assets/screen-home.webp" fetchpriority="high">
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/script.js"></script>
 </head>
-<body class="home">
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="wrap mast">
-    <a class="brand" href="/" aria-label="Vitalie home"><img width="44" height="44" alt="" src="/assets/vitalie.svg">Vitalie</a>
-    <nav aria-label="Main"><a href="/privacy/">Privacy</a><a href="/support/">Support</a></nav>
-  </header>
-  <main id="main" class="wrap hero">
-    <div class="intro">
-      <h1>Nursing school,<br><span>one lesson</span><br>at a time.</h1>
-      <p>Vitalie is a study app for nursing students. Review skills like taking a pulse in five short lessons, then try a virtual morning care lab.</p>
-      <!-- Replace the availability line with the App Store link after release. -->
-      <p class="availability"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.25" y="1.8" width="13.5" height="20.4" rx="3"/><path d="M10 5h4m-3.25 14.3h2.5"/></svg>Coming soon to the App Store</p>
+
+<body id="top" class="home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#top" aria-label="Vitalie home">
+      <img src="/assets/cora.webp" alt="" class="brand-mark" width="38" height="38">
+      <span class="brand-word">Vitalie</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="#features">Features</a>
+      <a href="#library">Library</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="header-cta"><a class="store-badge compact" href="#availability" aria-label="Coming soon to the App Store"><img src="/assets/apple-touch-icon.png" width="44" height="44" alt=""><span>Coming soon to the <strong>App Store</strong></span></a></div>
+  </div>
+</header>
+
+<svg aria-hidden="true" class="symbols" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <symbol id="icon-chart" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#2ea8e6"/><g fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="7.5" width="14" height="18" rx="2.2"/><path d="M13 7V5.8h6V7M12 13l1.3 1.3 2-2.5m2.7 1.5h2M12 19l1.3 1.3 2-2.5m2.7 1.5h2"/></g></symbol>
+    <symbol id="icon-hand" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#0fa8a7"/><g fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17V9a1.4 1.4 0 0 1 2.8 0v5-7a1.4 1.4 0 0 1 2.8 0v7-5.5a1.4 1.4 0 0 1 2.8 0V15v-3a1.4 1.4 0 0 1 2.8 0v6a7 7 0 0 1-13.3 3L7 16c-1-2 1-3.5 2.4-2Z"/><path d="M6 8h3M7.5 6.5v3M24 5v3m-1.5-1.5h3"/></g></symbol>
+    <symbol id="icon-pulse" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#7865d3"/><g fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16h5l3-9 5.2 18 3.2-13 2 4H27"/></g></symbol>
+    <symbol id="icon-gauge" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#f08737"/><g fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21a10 10 0 1 1 18 0M16 8v2M9.7 11l1.3 1.3M23 11l-1.3 1.3M16 18l4-4"/><circle cx="16" cy="18" r="2"/><path d="M12 24h8"/></g></symbol>
+    <symbol id="icon-talk" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#e9517b"/><g fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 22V26l6-4h4a6 6 0 0 0 6-6v-3a6 6 0 0 0-6-6h-8a6 6 0 0 0-6 6v3q0 4 4 6Z"/><path d="M11 13h10M11 17h6"/></g></symbol>
+    <symbol id="icon-kit" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#228b83"/><g fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="10" width="20" height="15" rx="3"/><path d="M12 10V7h8v3M16 14v7m-3.5-3.5h7"/></g></symbol>
+    <symbol id="icon-card" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#6280ce"/><g fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="12" width="17" height="12" rx="2"/><path d="m6 18-1-8 17-4 .5 2M13 18h7"/></g></symbol>
+    <symbol id="icon-bookmark" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#e35659"/><g fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 7h12v19l-6-5-6 5Z"/></g></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#fecc37"/><path d="m6.7 12.3 3.4 3.5 7.4-8" stroke="#0d1b4c" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="spark" viewBox="0 0 32 32"><path fill="currentColor" d="M16 0C18 11 21 14 32 16C21 18 18 21 16 32C14 21 11 18 0 16C11 14 14 11 16 0Z"/></symbol>
+  </defs>
+</svg>
+
+<main id="main">
+
+<section class="hero">
+  <div class="hero-grid wrap">
+    <div class="hero-visual">
+      <div class="glow" aria-hidden="true"></div>
+      <div class="phone-wrap">
+          <div class="phone"><img src="/assets/screen-home.webp" alt="Vitalie Home showing the first Fundamentals lessons and Cora on the lesson path." width="792" height="1722" fetchpriority="high"></div>
+          <div class="scene scene-hero" aria-hidden="true"><img class="cora greeter" alt="" width="512" height="512" src="/assets/cora-hero.svg"></div>
+        </div>
     </div>
-    <img class="illustration" alt="" src="/assets/study.svg" width="620" height="570" fetchpriority="high">
-  </main>
-  <footer class="wrap foot">
-    <span>© 2026 Vitalie</span>
-    <a href="mailto:robincssantos@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.75" width="19" height="14.5" rx="3"/><path d="m3 7 7.9 5.7a2 2 0 0 0 2.2 0L21 7"/></svg>Email support</a>
-  </footer>
+    <div class="hero-copy">
+      <h1>Learn nursing,<br> one lesson at a time.</h1>
+      <div class="hero-cta">
+        <a class="btn btn-amber" href="#features">Explore the lessons</a>
+        <a class="store-badge" href="#availability" aria-label="Coming soon to the App Store"><img src="/assets/apple-touch-icon.png" width="44" height="44" alt=""><span>Coming soon to the <strong>App Store</strong></span></a>
+      </div>
+      <p class="hero-proof">5 short lessons · 1 practice lab</p>
+      <p class="fine-print">Made for nursing students on iPhone.<br>Study offline without an account.</p>
+    </div>
+  </div>
+</section>
+<div class="strip">
+  <div class="strip-inner">
+    <ul class="strip-list" aria-label="Topics and study tools">
+      <li><svg class="strip-ico" viewBox="0 0 32 32" aria-hidden="true"><use href="#icon-chart"/></svg>Care planning</li>
+      <li><svg class="strip-ico" viewBox="0 0 32 32" aria-hidden="true"><use href="#icon-hand"/></svg>Hand hygiene</li>
+      <li><svg class="strip-ico" viewBox="0 0 32 32" aria-hidden="true"><use href="#icon-pulse"/></svg>Pulse and respirations</li>
+      <li><svg class="strip-ico" viewBox="0 0 32 32" aria-hidden="true"><use href="#icon-gauge"/></svg>Blood pressure</li>
+      <li><svg class="strip-ico" viewBox="0 0 32 32" aria-hidden="true"><use href="#icon-talk"/></svg>Assessing pain</li>
+      <li><svg class="strip-ico" viewBox="0 0 32 32" aria-hidden="true"><use href="#icon-kit"/></svg>Morning care lab</li>
+      <li><svg class="strip-ico" viewBox="0 0 32 32" aria-hidden="true"><use href="#icon-card"/></svg>Flashcards</li>
+      <li><svg class="strip-ico" viewBox="0 0 32 32" aria-hidden="true"><use href="#icon-bookmark"/></svg>Saved pages</li>
+    </ul>
+  </div>
+</div>
+
+<div class="sky-field">
+<div class="sky" aria-hidden="true"></div>
+<section class="rows" id="features">
+  <div class="wrap">
+    <article class="row">
+      <div class="row-copy">
+        <h2>Practice as you go</h2>
+        <p>Match terms, put steps in order and answer a question. Tap Why to see the reasoning behind the answer, even when you got it right.</p>
+      </div>
+      <div class="row-art">
+        <div class="scene scene-board" aria-hidden="true">
+          <img class="cora happy" alt="" width="512" height="512" src="/assets/cora-cheering.svg">
+          <svg class="clipboard" viewBox="0 0 224 296" fill="none">
+            <ellipse cx="114" cy="277" rx="89" ry="9" fill="#0d1b4c" opacity=".08"/>
+            <g transform="rotate(6 110 153)">
+              <rect x="27" y="29" width="170" height="228" rx="22" fill="#0d1b4c"/>
+              <rect x="27" y="20" width="170" height="228" rx="22" fill="#2ea8e6" stroke="#0d1b4c" stroke-width="7"/>
+              <rect x="40" y="34" width="144" height="197" rx="12" fill="white"/>
+              <path d="M72 47V29Q72 23 81 23H94a18 18 0 0 1 36 0h13q9 0 9 7v17Z" fill="#c9e7f5" stroke="#0d1b4c" stroke-width="6" stroke-linejoin="round"/>
+              <circle cx="112" cy="21" r="6" fill="#0d1b4c"/>
+              <path d="M59 93H78L87 79L101 108L118 65L132 93H161" stroke="#ed4675" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+              <path d="M103 144H165M103 190H157" stroke="#adccdf" stroke-width="10" stroke-linecap="round"/>
+              <path class="mark first" d="m60 143 10 10 18-22" stroke="#0fa8a7" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+              <path class="mark last" d="m60 189 10 10 18-22" stroke="#0fa8a7" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+            </g>
+          </svg>
+          <div class="sparks"><svg viewBox="0 0 32 32" class="tw"><use href="#spark"/></svg><svg viewBox="0 0 32 32" class="tw"><use href="#spark"/></svg><svg viewBox="0 0 32 32" class="tw"><use href="#spark"/></svg><svg viewBox="0 0 32 32" class="tw"><use href="#spark"/></svg><svg viewBox="0 0 32 32" class="tw"><use href="#spark"/></svg><svg viewBox="0 0 32 32" class="tw"><use href="#spark"/></svg></div>
+        </div>
+      </div>
+    </article>
+    <article class="row row-flip" id="fundamentals">
+      <div class="row-copy">
+        <h2>Start with the fundamentals</h2>
+        <p>Explore care planning, then follow the path through hand hygiene, pulse and respirations, blood pressure and pain assessment.</p>
+      </div>
+      <div class="row-art">
+        <div class="scene scene-path" aria-hidden="true">
+          <div class="arc"><svg class="tile" viewBox="0 0 32 32" aria-hidden="true"><use href="#icon-chart"/></svg><svg class="tile" viewBox="0 0 32 32" aria-hidden="true"><use href="#icon-hand"/></svg><svg class="tile" viewBox="0 0 32 32" aria-hidden="true"><use href="#icon-pulse"/></svg><svg class="tile" viewBox="0 0 32 32" aria-hidden="true"><use href="#icon-gauge"/></svg><svg class="tile" viewBox="0 0 32 32" aria-hidden="true"><use href="#icon-talk"/></svg><svg class="tile" viewBox="0 0 32 32" aria-hidden="true"><use href="#icon-kit"/></svg></div>
+          <img class="cora guide" alt="" width="512" height="512" src="/assets/cora-calm.svg">
+        </div>
+      </div>
+    </article>
+    <article class="row">
+      <div class="row-copy">
+        <h2>Study with Cora</h2>
+        <p>Pick a lesson to review with Cora. Read a short recap, then open the whiteboard to sketch what you remember.</p>
+      </div>
+      <div class="row-art row-art-phone">
+        <div class="glow" aria-hidden="true"></div>
+        <div class="phone-wrap">
+          <div class="phone"><img src="/assets/screen-study.webp" alt="Study with Cora showing the whiteboard and a list of lessons to review." width="792" height="1722" loading="lazy"></div>
+        </div>
+      </div>
+    </article>
+    <article class="row row-flip">
+      <div class="row-copy">
+        <h2>Keep your streak</h2>
+        <p>A streak freeze covers a missed day. If you lose a streak of two days or more, finish lessons or use earned coins to get it back.</p>
+      </div>
+      <div class="row-art row-art-phone">
+        <div class="glow" aria-hidden="true"></div>
+        <div class="phone-wrap">
+          <div class="phone"><img src="/assets/screen-streak.webp" alt="A five-day streak with two ways to recover it, by studying or using earned coins." width="792" height="1722" loading="lazy"></div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+<section class="journey" id="journey">
+  <div class="wrap journey-head">
+    <h2>Pick up where you left off.</h2>
+    <a class="store-badge" href="#availability" aria-label="Coming soon to the App Store"><img src="/assets/apple-touch-icon.png" width="44" height="44" alt=""><span>Coming soon to the <strong>App Store</strong></span></a>
+  </div>
+  <div class="journey-scene" aria-hidden="true">
+    <div class="scene scene-wide">
+      <div class="sparks"><svg viewBox="0 0 32 32" class="tw"><use href="#spark"/></svg><svg viewBox="0 0 32 32" class="tw"><use href="#spark"/></svg><svg viewBox="0 0 32 32" class="tw"><use href="#spark"/></svg><svg viewBox="0 0 32 32" class="tw"><use href="#spark"/></svg><svg viewBox="0 0 32 32" class="tw"><use href="#spark"/></svg><svg viewBox="0 0 32 32" class="tw"><use href="#spark"/></svg></div>
+      <div class="walk-props"><svg class="prop" viewBox="0 0 32 32" aria-hidden="true"><use href="#icon-chart"/></svg><svg class="prop" viewBox="0 0 32 32" aria-hidden="true"><use href="#icon-card"/></svg></div>
+      <div class="route"><div class="traveler"><img class="cora hopper" alt="" width="512" height="512" src="/assets/cora-calm.svg"></div></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<section class="study-band" id="lab">
+  <div class="wrap band-layout">
+    <div class="band-art">
+      <div class="scene scene-band" aria-hidden="true"><div class="sparks"><svg viewBox="0 0 32 32" class="tw"><use href="#spark"/></svg><svg viewBox="0 0 32 32" class="tw"><use href="#spark"/></svg><svg viewBox="0 0 32 32" class="tw"><use href="#spark"/></svg><svg viewBox="0 0 32 32" class="tw"><use href="#spark"/></svg><svg viewBox="0 0 32 32" class="tw"><use href="#spark"/></svg><svg viewBox="0 0 32 32" class="tw"><use href="#spark"/></svg></div><img class="cora coach" alt="" width="512" height="512" src="/assets/cora-hero.svg"></div>
+    </div>
+    <div class="band-copy">
+      <h2>Try the morning care lab.</h2>
+      <p>Move a washcloth and comb onto the tray. Make four decisions as the scene unfolds, then replay it to try a different choice.</p>
+      <div class="band-cta">
+        <a class="btn btn-amber" href="#tools">See what’s inside</a>
+        <a class="store-badge" href="#availability" aria-label="Coming soon to the App Store"><img src="/assets/apple-touch-icon.png" width="44" height="44" alt=""><span>Coming soon to the <strong>App Store</strong></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="rows rows-after" id="library">
+  <div class="wrap">
+    <article class="row">
+      <div class="row-copy">
+        <h2>Make time for a quick review</h2>
+        <p>Open the Library for a round of Match pairs or Quick check. Flip through flashcards and mark the ones you want to see again.</p>
+      </div>
+      <div class="row-art row-art-phone">
+        <div class="glow" aria-hidden="true"></div>
+        <div class="phone-wrap">
+          <div class="phone"><img src="/assets/screen-library.webp" alt="Library with Morning care lab, Quick check, Match pairs, flashcards and lesson reference." width="792" height="1722" loading="lazy"></div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="everything" id="tools">
+  <div class="wrap">
+    <h2>Everything in Vitalie</h2>
+    <div class="everything-grid">
+      <div class="check-col">
+        <ul class="check-list">
+          <li><svg class="chk" aria-hidden="true" viewBox="0 0 24 24"><use href="#check"/></svg>5 short lessons</li>
+          <li><svg class="chk" aria-hidden="true" viewBox="0 0 24 24"><use href="#check"/></svg>Morning care lab</li>
+          <li><svg class="chk" aria-hidden="true" viewBox="0 0 24 24"><use href="#check"/></svg>Practice questions</li>
+          <li><svg class="chk" aria-hidden="true" viewBox="0 0 24 24"><use href="#check"/></svg>Answer explanations</li>
+          <li><svg class="chk" aria-hidden="true" viewBox="0 0 24 24"><use href="#check"/></svg>Lesson narration</li>
+          <li><svg class="chk" aria-hidden="true" viewBox="0 0 24 24"><use href="#check"/></svg>Saved pages</li>
+          <li><svg class="chk" aria-hidden="true" viewBox="0 0 24 24"><use href="#check"/></svg>Flashcards</li>
+          <li><svg class="chk" aria-hidden="true" viewBox="0 0 24 24"><use href="#check"/></svg>Whiteboard</li>
+          <li><svg class="chk" aria-hidden="true" viewBox="0 0 24 24"><use href="#check"/></svg>Quick check</li>
+          <li><svg class="chk" aria-hidden="true" viewBox="0 0 24 24"><use href="#check"/></svg>Match pairs</li>
+          <li><svg class="chk" aria-hidden="true" viewBox="0 0 24 24"><use href="#check"/></svg>Daily quests</li>
+          <li><svg class="chk" aria-hidden="true" viewBox="0 0 24 24"><use href="#check"/></svg>Streak freezes</li>
+          <li><svg class="chk" aria-hidden="true" viewBox="0 0 24 24"><use href="#check"/></svg>Study reminders</li>
+          <li><svg class="chk" aria-hidden="true" viewBox="0 0 24 24"><use href="#check"/></svg>Offline access</li>
+          <li><svg class="chk" aria-hidden="true" viewBox="0 0 24 24"><use href="#check"/></svg>Progress saved on your iPhone</li>
+        </ul>
+      </div>
+      <div class="lesson-col">
+        <p class="eyebrow">Inside a lesson</p>
+        <details class="lesson-details" open>
+          <summary>Inside a lesson</summary>
+          <ul class="lesson-list">
+            <li><strong>Read or listen.</strong> Follow the short pages at your own pace. Turn on narration if you want to hear them aloud.</li>
+            <li><strong>Try it.</strong> Drag a label into place or arrange a set of cards before the questions.</li>
+            <li><strong>Check your answer.</strong> See why an answer fits and revisit anything you missed.</li>
+            <li><strong>Save a page.</strong> Tap the bookmark to keep it in your Library for later.</li>
+            <li><strong>Come back tomorrow.</strong> Set a practice reminder for a time that works for you.</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="questions" id="faq">
+  <div class="wrap faq">
+    <h2>Questions, answered</h2>
+    <div class="faq-list">
+      <details class="faq-item" id="availability" open>
+        <summary>When can I get Vitalie?</summary>
+        <p>Vitalie is coming soon to the App Store for iPhone. It will require iOS 26.2 or later.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Where do I start?</summary>
+        <p>Start with Fundamentals of Nursing. The first unit has five lessons and a morning care lab.</p>
+      </details>
+      <details class="faq-item">
+        <summary>What if I miss a question?</summary>
+        <p>Tap Why to read the explanation. You can return to questions you missed in Review.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Can I study offline?</summary>
+        <p>Yes. The lessons are on your iPhone, so you can study without an internet connection.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Do I need an account?</summary>
+        <p>No. Your progress and settings stay on your iPhone. Read the <a href="/privacy/">Vitalie Privacy Policy</a>.</p>
+      </details>
+      <details class="faq-item">
+        <summary>How do I report a mistake?</summary>
+        <p>Visit <a href="/support/">Vitalie Support</a> and tell us which lesson you were studying and what looked wrong.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap final-head">
+    <h2>Learn nursing with Vitalie.</h2>
+    <a class="store-badge" href="#availability" aria-label="Coming soon to the App Store"><img src="/assets/apple-touch-icon.png" width="44" height="44" alt=""><span>Coming soon to the <strong>App Store</strong></span></a>
+    <p class="fine-print">For iPhone with iOS 26.2 or later.</p>
+  </div>
+  <div class="final-scene" aria-hidden="true">
+    <div class="scene scene-ending">
+      <svg class="wave wave-back" viewBox="0 0 1500 200" preserveAspectRatio="none"><path d="M0 30q75-30 150 0t150 0 150 0 150 0 150 0 150 0 150 0 150 0 150 0 150 0V200H0Z"/></svg>
+      <div class="sparks"><svg viewBox="0 0 32 32" class="tw"><use href="#spark"/></svg><svg viewBox="0 0 32 32" class="tw"><use href="#spark"/></svg><svg viewBox="0 0 32 32" class="tw"><use href="#spark"/></svg><svg viewBox="0 0 32 32" class="tw"><use href="#spark"/></svg><svg viewBox="0 0 32 32" class="tw"><use href="#spark"/></svg><svg viewBox="0 0 32 32" class="tw"><use href="#spark"/></svg></div>
+      <div class="surf"><img class="cora swimmer" alt="" width="512" height="512" src="/assets/cora-gentle.svg"></div>
+      <svg class="wave wave-front" viewBox="0 0 1500 200" preserveAspectRatio="none"><path d="M0 30q75-30 150 0t150 0 150 0 150 0 150 0 150 0 150 0 150 0 150 0 150 0V200H0Z"/></svg>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h3><img class="footer-brand-mark" src="/assets/favicon.png" alt="" width="28" height="28">Vitalie</h3>
+      <a href="#top">Home</a>
+      <a href="#features">Features</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div class="footer-col">
+      <h3>Study</h3>
+      <a href="#fundamentals">Fundamentals</a>
+      <a href="#library">Library</a>
+      <a href="#tools">Study tools</a>
+    </div>
+    <div class="footer-col">
+      <h3>Help and privacy</h3>
+      <a href="/support/">Support</a>
+      <a href="mailto:robincssantos@gmail.com">Contact us</a>
+      <a href="/privacy/">Privacy Policy</a>
+    </div>
+  </div>
+  <p class="footer-copyright">© 2026 Vitalie. All rights reserved.</p>
+</footer>
 </body>
 </html>
