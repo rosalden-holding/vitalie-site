@@ -28,11 +28,11 @@
     @media (prefers-reduced-motion: no-preference) {
       .eyes { transform-box:fill-box; transform-origin:center; animation:blink 6.1s ease-in-out infinite; }
       .hat { transform-origin:90px -114px; animation:tip 4.8s ease-in-out infinite; }
-      .hug { transform-origin:0 78px; animation:hug 3.2s ease-in-out infinite; }
+      .hug { transform-origin:0 78px; animation:hug 3.8s ease-in-out infinite; }
     }
     @keyframes blink { 0%,36.5%,38.5%,86.5%,88.5%,100% {transform:scaleY(1)} 37.5%,87.5% {transform:scaleY(.06)} }
     @keyframes tip { 0%,41%,65%,100% {transform:rotate(0)} 49% {transform:rotate(7deg)} 55% {transform:rotate(-3deg)} }
-    @keyframes hug {0%,64%,100% {transform:translateY(0)} 22% {transform:translateY(-10px)} 36% {transform:translateY(-5px)} 44% {transform:translateY(-9px)}}
+    @keyframes hug {0%,11%,21%,100% {transform:scale(1)} 6% {transform:scale(1.09)} 15% {transform:scale(1.055)}}
   </style>
 <g transform="translate(0 2) rotate(0) scale(1 1)" ><ellipse cx="0" cy="209" rx="173" ry="25" fill="url(#floor)" opacity="0.87" transform="rotate(0,0,209)"/><ellipse cx="0" cy="209" rx="82" ry="11" fill="url(#floor)" opacity="0.3915" transform="rotate(0,0,209)"/>
 <g transform="translate(0 0) rotate(0) scale(1 1)" >
