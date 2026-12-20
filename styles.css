@@ -175,7 +175,7 @@ section { padding-block: var(--band); }
 }
 .hero-proof, .fine-print { text-wrap: balance; }
 .scene-hero { position: absolute; right: -48%; bottom: -6%; width: 71%; height: auto; aspect-ratio: 1; z-index: 3; }
-.cora { display: block; width: 100%; height: auto; transform-origin: 50% 90%; }
+.vita { display: block; width: 100%; height: auto; transform-origin: 50% 90%; }
 @media (max-height: 41rem) and (max-width: 59.99rem) {
   .hero-grid { min-height: auto; }
   .hero-visual { min-height: 12rem; flex-basis: clamp(12rem, 45svh, 18rem); }
