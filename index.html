@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fbf8ee">
   <title>Vitalie | Learn nursing, one lesson at a time</title>
-  <meta name="description" content="Study nursing fundamentals with short lessons, practice questions, flashcards and a morning care lab, all on your iPhone.">
+  <meta name="description" content="Study nursing with short lessons, flashcards and a morning care lab. Join the Vitalie waitlist for iPhone, Android or both.">
   <link rel="canonical" href="https://vitalie.app/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Vitalie">
   <meta property="og:title" content="Vitalie | Learn nursing, one lesson at a time">
-  <meta property="og:description" content="Study nursing fundamentals with short lessons, practice questions, flashcards and a morning care lab, all on your iPhone.">
+  <meta property="og:description" content="Study nursing with short lessons, flashcards and a morning care lab. Join the Vitalie waitlist for iPhone, Android or both.">
   <meta property="og:url" content="https://vitalie.app/">
   <meta property="og:image" content="https://vitalie.app/assets/share.jpg">
   <meta property="og:image:width" content="1200">
@@ -21,8 +21,9 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/nunito-latin-var.woff2" crossorigin>
   <link rel="preload" as="image" href="/assets/screen-home.webp" fetchpriority="high">
-  <link rel="stylesheet" href="/styles.css">
-  <script defer src="/script.js"></script>
+  <link rel="stylesheet" href="/styles.css?v=waitlist1">
+  <script defer src="/waitlist.js"></script>
+  <script defer src="/script.js?v=waitlist1"></script>
 </head>
 
 <body id="top" class="home">
@@ -38,7 +39,7 @@
       <a href="#library">Library</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <div class="header-cta"><a class="store-badge compact" href="#availability" aria-label="Coming soon to the App Store"><img src="/assets/apple-touch-icon.png" width="44" height="44" alt=""><span>Coming soon to the <strong>App Store</strong></span></a></div>
+    <div class="header-cta"><a class="btn btn-coral waitlist-link" href="#waitlist">Join waitlist</a></div>
   </div>
 </header>
 
@@ -76,12 +77,41 @@
     </div>
     <div class="hero-copy">
       <h1>Learn nursing,<br> <span>one lesson at a time.</span></h1>
-      <div class="hero-cta">
-        <a class="btn btn-coral" href="#features">Explore the lessons</a>
-        <a class="store-badge" href="#availability" aria-label="Coming soon to the App Store"><img src="/assets/apple-touch-icon.png" width="44" height="44" alt=""><span>Coming soon to the <strong>App Store</strong></span></a>
+      <div class="waitlist" id="waitlist" tabindex="-1">
+        <form hidden method="post" action="https://eikffrshelosynernxoa.supabase.co/functions/v1/join-waitlist" aria-label="Vitalie launch waitlist" novalidate>
+          <fieldset>
+            <legend>Choose one or both for a launch email.</legend>
+            <div class="store-choices">
+              <label>
+                <input type="checkbox" name="platforms" value="ios">
+                <span><strong>iPhone</strong>App Store</span>
+              </label>
+              <label>
+                <input type="checkbox" name="platforms" value="android">
+                <span><strong>Android</strong>Google Play</span>
+              </label>
+            </div>
+            <label class="email-field">
+              <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/>
+              </svg>
+              <input type="email" name="email" aria-label="Email address" placeholder="Email address" maxlength="254" autocomplete="email" autocapitalize="none" spellcheck="false" required>
+            </label>
+            <label hidden>Leave blank<input type="text" name="website" autocomplete="off" tabindex="-1"></label>
+            <p class="waitlist-error" role="alert" id="waitlist-error"></p>
+            <button class="btn btn-coral" type="submit">Join the waitlist</button>
+          </fieldset>
+        </form>
+        <div class="waitlist-success" hidden>
+          <svg width="38" height="38" aria-hidden="true" viewBox="0 0 24 24"><use href="#check"/></svg>
+          <h2 tabindex="-1">You’re on the list!</h2>
+          <p></p>
+          <button type="button">Add another email or store</button>
+        </div>
+        <p class="waitlist-fallback">Turn on JavaScript to join the iPhone or Android waitlist, or <a href="/support/">contact us</a>.</p>
+        <p class="fine-print">Launch emails only. <a href="/privacy/#waitlist">Waitlist privacy</a></p>
       </div>
-      <p class="hero-proof">5 short lessons · 1 practice lab</p>
-      <p class="fine-print">Made for nursing students on iPhone.<br>Study offline without an account.</p>
+      <a class="explore" href="#features">Explore 5 lessons and a lab <span aria-hidden="true">↓</span></a>
     </div>
   </div>
 </section>
@@ -200,7 +230,7 @@
         <p class="response" role="status" aria-live="polite" aria-atomic="true"></p>
       </div>
     </div>
-    <a class="store-badge" href="#availability" aria-label="Coming soon to the App Store"><img src="/assets/apple-touch-icon.png" width="44" height="44" alt=""><span>Coming soon to the <strong>App Store</strong></span></a>
+    <a class="btn btn-coral waitlist-link" href="#waitlist">Join the waitlist</a>
   </div>
 </section>
 </div>
@@ -216,7 +246,7 @@
       <p>Move a washcloth and comb onto the tray. Make four decisions as the scene unfolds, then replay it to try a different choice.</p>
       <div class="band-cta">
         <a class="btn btn-coral" href="#tools">See what’s inside</a>
-        <a class="store-badge" href="#availability" aria-label="Coming soon to the App Store"><img src="/assets/apple-touch-icon.png" width="44" height="44" alt=""><span>Coming soon to the <strong>App Store</strong></span></a>
+        <a class="btn btn-coral waitlist-link" href="#waitlist">Join the waitlist</a>
       </div>
     </div>
   </div>
@@ -285,7 +315,7 @@
     <div class="faq-list">
       <details class="faq-item" id="availability" open>
         <summary>When can I get Vitalie?</summary>
-        <p>Vitalie is coming soon to the App Store for iPhone. It will require iOS 26.2 or later.</p>
+        <p><a href="#waitlist">Join the waitlist</a> and we’ll email you when Vitalie is available on the App Store for iPhone, Google Play for Android, or both. The iPhone app requires iOS 26.2 or later.</p>
       </details>
       <details class="faq-item">
         <summary>Where do I start?</summary>
@@ -314,8 +344,8 @@
 <section class="final">
   <div class="wrap final-head">
     <h2>Learn nursing with Vitalie.</h2>
-    <a class="store-badge" href="#availability" aria-label="Coming soon to the App Store"><img src="/assets/apple-touch-icon.png" width="44" height="44" alt=""><span>Coming soon to the <strong>App Store</strong></span></a>
-    <p class="fine-print">For iPhone with iOS 26.2 or later.</p>
+    <a class="btn btn-coral waitlist-link" href="#waitlist">Join the waitlist</a>
+    <p class="fine-print">Get a launch email for iPhone, Android or both.</p>
   </div>
   <div class="final-scene" aria-hidden="true">
     <div class="scene scene-ending">

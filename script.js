@@ -1,7 +1,7 @@
 (() => {
   const root = document.documentElement;
   const header = document.querySelector('.site-header');
-  const badges = [...document.querySelectorAll('main .store-badge')];
+  const waitlistActions = [...document.querySelectorAll('main .waitlist-link, #waitlist')];
   const availability = document.getElementById('availability');
   const motion = matchMedia('(prefers-reduced-motion: no-preference)');
   const strip = document.querySelector('.strip-list');
@@ -151,7 +151,7 @@
   const thread = main.querySelector('.thread');
   const line = thread.querySelector('path');
   const endHeart = thread.querySelector('use');
-  const destination = main.querySelector('.final .store-badge');
+  const destination = main.querySelector('.final .waitlist-link');
   const headings = [...main.querySelectorAll('h1, h2')];
   let turnY = 0;
   let upright = 0;
@@ -166,7 +166,7 @@
     const target = destination.getBoundingClientRect();
     const yEnd = Math.round(target.top + target.height / 2 - rect.top);
     const xEnd = Math.round(target.left - size / 2 - (width < 390 ? 7 : 14));
-    const beats = headings.map(h => {
+    const beats = headings.filter(h => h.offsetHeight).map(h => {
       const r = h.getBoundingClientRect();
       return Math.round(r.top + r.height / 2 - rect.top);
     });
@@ -210,7 +210,7 @@
     line.setAttribute('d', d);
     upright = line.getTotalLength();
     const room = xEnd - start - bend;
-    // Round the corner and carry the same rhythm over to the badge.
+    // Round the corner and carry the same rhythm over to the waitlist link.
     const turns = Math.max(1, Math.round(room / 180));
     const step = room / turns;
     for (let i = 0; i < turns; i++) {
@@ -255,30 +255,23 @@
   motion.addEventListener('change', revealThread);
   fitThread();
 
-  // The badge always leads to a real answer, including on a repeat visit.
-  function showAvailability() {
+  // Previously shared links still open the availability answer.
+  function checkAnchor() {
+    if (location.hash !== '#availability') return;
     availability.open = true;
     availability.querySelector('summary').focus({preventScroll: true});
-  }
-  document.querySelectorAll('a[href="#availability"]').forEach(link => {
-    link.addEventListener('click', event => {
-      if (!event.metaKey && !event.ctrlKey && !event.shiftKey) showAvailability();
-    });
-  });
-  function checkAnchor() {
-    if (location.hash === '#availability') showAvailability();
   }
   window.addEventListener('hashchange', checkAnchor);
   availability.open = location.hash === '#availability';
   checkAnchor();
 
-  // Show one availability badge at a time. Keep the nav accessible while focused.
+  // Show the header link when the waitlist is out of view. Keep the nav accessible while focused.
   let pending = false;
   function draw() {
     pending = false;
     revealThread();
     const top = header.offsetHeight;
-    const visible = badges.some(link => {
+    const visible = waitlistActions.some(link => {
       const box = link.getBoundingClientRect();
       return box.bottom > top && box.top < innerHeight;
     });
