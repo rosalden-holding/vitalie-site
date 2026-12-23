@@ -59,7 +59,7 @@
       const finished = count === hearts.length;
       const active = inView && !document.hidden && !finished;
       cue.textContent = finished ? 'Vita’s cheering for you!' : audible ? 'Tap along with the chime.'
-        : motion.matches ? 'Tap when the heart grows.' : 'Tap at your own pace.';
+        : motion.matches ? 'Tap when Vita grows.' : 'Tap at your own pace.';
       if (active) {
         // On a sound switch restart the CSS beat at the new audio origin.
         if (motion.matches) void card.offsetWidth;
